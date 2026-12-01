@@ -798,7 +798,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
 #work .selected-feature-giftshop .selected-feature-art {
   background: radial-gradient(circle at 65% 48%, #312020 0%, #0b0b13 76%);
 }
-#work .selected-feature-giftshop .selected-feature-art img { object-fit: contain; object-position: center; }
+/* The source artwork has extra negative space on its left. Crop only
+   that empty area so the storefront itself is centered without stretching. */
+#work .selected-feature-giftshop .selected-feature-art {
+  background: #0b0b13;
+}
+#work .selected-feature-giftshop .selected-feature-art img {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.32 / 1;
+  object-fit: cover;
+  object-position: right center;
+}
 #work .selected-feature-giftshop .selected-feature-copy {
   background: radial-gradient(circle at 90% 7%, rgba(200, 154, 80, .13), transparent 44%), linear-gradient(145deg, #1f1217, #120f12 78%);
 }
