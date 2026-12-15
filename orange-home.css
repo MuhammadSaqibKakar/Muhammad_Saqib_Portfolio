@@ -1187,3 +1187,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
 #work .selected-feature-giftshop:first-of-type { margin-top: 0; }
 #work .selected-project-bukhari-pos { --project-base:#211b14; --project-panel:#3b3020; --project-accent:#e7c879; --project-accent-hover:#ffe6a3; --project-media:#e9dfc4; --project-glow:rgba(194,150,58,.23); }
 #work .selected-project-bukhari-menu { --project-base:#34211f; --project-panel:#513c34; --project-accent:#f3d8b0; --project-accent-hover:#fff0d5; --project-media:#f1e7d9; --project-glow:rgba(183,123,82,.21); }
+
+/* Approved front-facing portrait: fit the wider squared-shoulder crop
+   into the existing hero. All other design and content are unchanged. */
+@media(min-width:1121px){
+  .splash-shell .hero-person{left:42%;width:48%;height:94%;bottom:0}
+}
+@media(min-width:821px) and (max-width:1120px){
+  .splash-shell .hero-person{left:41%;width:48%;height:92%;bottom:0}
+}
+@media(min-width:561px) and (max-width:820px){
+  .splash-shell .hero-person{width:61%}
+}
+@media(max-width:560px){
+  .splash-shell .hero-person{width:64%}
+}
