@@ -1,0 +1,52 @@
+name: Import approved portfolio portrait
+on:
+  push:
+    branches: [approved-front-portrait-20261215]
+    paths: ['.github/workflows/import-approved-portrait.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch approved reference
+        run: |
+          curl --fail --location --retry 2 'https://d2ol7oe51mr4n9.cloudfront.net/user_3M8oMNczseqvpqET06sD81NIJgh/5733b0ae-9eea-4a5d-b3bf-28c2ad0e690a.webp' -o /tmp/approved.webp
+          python -m pip install pillow opencv-python-headless
+      - name: Extract portrait without changing facial pixels
+        run: |
+          mkdir -p new
+          python - <<'PY'
+          from PIL import Image
+          import numpy as np
+          import cv2
+          im=Image.open('/tmp/approved.webp').convert('RGB')
+          assert im.size==(1672,941),im.size
+          a=np.array(im)
+          # Explicit portrait outline from the approved screenshot, refined by GrabCut.
+          points=np.array([(340,846),(346,765),(366,662),(394,566),(447,539),(548,495),(614,459),(635,414),(604,390),(588,350),(584,310),(569,259),(563,215),(574,166),(603,125),(650,99),(690,85),(738,86),(791,102),(824,136),(849,182),(863,228),(851,279),(854,335),(838,380),(817,413),(811,454),(853,483),(949,523),(1026,553),(1051,610),(1066,695),(1085,846)],np.int32)
+          mask=np.zeros(a.shape[:2],np.uint8)
+          cv2.fillPoly(mask,[points],cv2.GC_PR_FGD)
+          fg=(mask==cv2.GC_PR_FGD).astype(np.uint8)
+          inner=cv2.erode(fg,np.ones((23,23),np.uint8))
+          outer=cv2.dilate(fg,np.ones((19,19),np.uint8))
+          mask[outer>0]=cv2.GC_PR_BGD
+          mask[fg>0]=cv2.GC_PR_FGD
+          mask[inner>0]=cv2.GC_FGD
+          cv2.grabCut(cv2.cvtColor(a,cv2.COLOR_RGB2BGR),mask,None,np.zeros((1,65),np.float64),np.zeros((1,65),np.float64),5,cv2.GC_INIT_WITH_MASK)
+          alpha=np.where((mask==1)|(mask==3),255,0).astype(np.uint8)
+          alpha[846:,:]=0
+          # Exclude white text/graphics outside the silhouette.
+          alpha=cv2.GaussianBlur(alpha,(3,3),.45)
+          rgba=Image.fromarray(np.dstack([a,alpha]),'RGBA')
+          rgba.crop((325,75,1090,846)).save('new/approved-portrait.webp',quality=96,method=6)
+          PY
+      - name: Save approved portrait
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add new/approved-portrait.webp
+          git commit -m 'Import approved forward-facing portrait'
+          git push
