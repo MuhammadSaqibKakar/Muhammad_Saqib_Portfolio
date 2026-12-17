@@ -18,6 +18,7 @@ jobs:
           node --check premium-home.js
           node --check motion-home.js
           node --check creative-motion.js
+          node --check hero-words.js
           node --check scripts/verify-motion.mjs
           node --check scripts/verify-site.mjs
       - name: Validate static pages and assets

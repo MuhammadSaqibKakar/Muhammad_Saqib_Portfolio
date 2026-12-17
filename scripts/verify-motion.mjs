@@ -23,6 +23,12 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'page overflow at '+spec.width);
    const motion=spec.reducedMotion==='no-preference';
    assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('motion-ready')),motion);
+   assert.equal(await page.locator('.motion-footer-signature').textContent(),'SAQIBKAKAR.COM');
+   const headline=page.locator('.hero-rotating-word');
+   assert.equal(await headline.textContent(),'BUILD');
+   if(motion){await page.waitForFunction(()=>document.querySelector('.hero-rotating-word').textContent==='CODE',{},{timeout:9000});assert.equal(await headline.count(),1);}
+   else{await page.waitForTimeout(3700);assert.equal(await headline.textContent(),'BUILD');}
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'headline overflow');
    const chapter=page.locator('.creative-chapter-button').nth(2);
    await chapter.scrollIntoViewIfNeeded();await chapter.click();
    await page.waitForFunction(()=>document.querySelector('.creative-stage').dataset.step==='2');
