@@ -1,64 +1,88 @@
-// Opening-only typewriter. Keep the existing text, links, line breaks, and layout.
+// Reveal intact text using native text ranges; preserve font shaping, spacing,
+// line wrapping, markup, and accessibility throughout the entrance.
 (() => {
  'use strict';
  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
- if(reduced.matches)return;
+ if(reduced.matches||document.hidden||!window.CSS?.highlights||typeof window.Highlight!=='function'){
+   root.dataset.heroTyping='complete';return;
+ }
  const targets=[
-  ['.site-header .brand',100,34],
-  ['.site-header .header-contact',260,29],
-  ['.site-header .menu-toggle',340,29],
-  ['.splash .orange-intro p',440,33],
-  ['.splash .orange-intro > a',1850,34],
-  ['.splash .splash-name strong',850,32],
-  ['.splash .splash-name small',1250,25],
-  ['.splash .right-kicker',280,31],
-  ['.splash .right-copy h2',650,48],
-  ['.splash .right-copy p',1150,25],
-  ['.splash .right-copy > a',2280,28],
-  ['.splash .right-credential > span',750,29],
-  ['.splash .right-credential > strong',1250,30],
-  ['.splash .right-credential > small',1720,24]
+  ['.site-header .brand',20,12],
+  ['.site-header .header-contact',60,11],
+  ['.site-header .menu-toggle',80,11],
+  ['.splash .hero-word-current .hero-rotating-word',55,48],
+  ['.splash .orange-intro p',100,12],
+  ['.splash .orange-intro > a',380,13],
+  ['.splash .splash-name strong',130,13],
+  ['.splash .splash-name small',240,11],
+  ['.splash .right-kicker',45,12],
+  ['.splash .right-copy h2',110,24],
+  ['.splash .right-copy p',230,10],
+  ['.splash .right-copy > a',460,12],
+  ['.splash .right-credential > span',130,12],
+  ['.splash .right-credential > strong',220,12],
+  ['.splash .right-credential > small',320,10]
  ];
- const originals=[];
- let end=0, timer=0, firstTimer=0, finished=false;
- const reel=document.querySelector('.hero-word-window');
+ const entries=[];
+ let end=0,frame=0,finished=false,start=0;
+ const name='hero-untyped', highlight=new Highlight();
  function finish(){
-   if(finished)return;finished=true;clearTimeout(timer);clearTimeout(firstTimer);
-   for(const entry of originals){
-     for(const token of entry.tokens)if(token.isConnected)token.replaceWith(document.createTextNode(token.textContent));
-     entry.el.normalize();
-   }
-   reel?.classList.remove('hero-first-typing');
-   // Retain the entrance class so the old fade animation cannot restart.
+   if(finished)return;finished=true;
+   cancelAnimationFrame(frame);
+   CSS.highlights.delete(name);
    root.dataset.heroTyping='complete';
  }
+ function tick(now){
+   if(finished)return;
+   try{
+     const elapsed=now-start;
+     for(const e of entries){
+       if(e.done)continue;
+       const shown=Math.max(0,Math.min(e.length,Math.floor((elapsed-e.start)/e.step)));
+       if(shown===e.shown)continue;
+       e.shown=shown;
+       if(shown>=e.length){highlight.delete(e.range);e.done=true}
+       else e.range.setStart(e.node,e.offsets[shown]);
+     }
+     if(elapsed>=end||highlight.size===0)finish();else frame=requestAnimationFrame(tick);
+   }catch(e){finish()}
+ }
  try{
-   root.classList.add('hero-typing-active');root.dataset.heroTyping='running';
-   for(const [selector,start,step] of targets){
-     const el=document.querySelector(selector);if(!el||!el.getClientRects().length)continue;
-     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest('[aria-hidden="true"],svg,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
-     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-     let time=start;const tokens=[];originals.push({el,tokens});
-     for(const node of nodes){
-       const frag=document.createDocumentFragment();
-       for(const part of node.textContent.split(/(\s+)/u)){
-         if(!part)continue;
-         if(/^\s+$/u.test(part)){frag.append(document.createTextNode(part));time+=step*.45;continue}
-         const token=document.createElement('span');token.className='hero-type-token';
-         for(const char of Array.from(part)){
-           const span=document.createElement('span');span.className='hero-type-character';span.textContent=char;span.style.setProperty('--type-delay',Math.round(time)+'ms');token.append(span);time+=step;
-         }
-         frag.append(token);tokens.push(token);
-       }
-       node.replaceWith(frag);
+   root.classList.add('hero-typing-active');
+   for(const [selector,delay,step] of targets){
+     const el=document.querySelector(selector);
+     if(!el||!el.getClientRects().length||getComputedStyle(el).visibility==='hidden')continue;
+     // Walk the real text nodes: no temporary spans, duplicate copy, or layout changes.
+     const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode(n){
+       const parent=n.parentElement;
+       if(!parent||parent.closest('svg,script,style'))return NodeFilter.FILTER_REJECT;
+       if(parent.closest('[aria-hidden="true"]')&&!parent.closest('.hero-rotating-word'))return NodeFilter.FILTER_REJECT;
+       return n.data.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+     }});
+     let time=delay;
+     while(walker.nextNode()){
+       const node=walker.currentNode, offsets=[0];
+       for(const ch of Array.from(node.data))offsets.push(offsets[offsets.length-1]+ch.length);
+       const length=offsets.length-1;
+       if(!length)continue;
+       const range=document.createRange();
+       range.setStart(node,0);range.setEnd(node,node.length);
+       highlight.add(range);
+       entries.push({node,range,offsets,length,start:time,step,shown:0,done:false});
+       time+=length*step;
      }
      end=Math.max(end,time);
    }
-   if(reel){reel.classList.add('hero-first-typing');firstTimer=setTimeout(()=>reel.classList.remove('hero-first-typing'),850)}
-   // Clean the temporary spans away after the final letter appears.
-   timer=setTimeout(finish,end+120);
+   if(!entries.length){finish();return}
+   CSS.highlights.set(name,highlight);
+   root.dataset.heroTyping='running';
+   start=performance.now();
+   frame=requestAnimationFrame(tick);
+   // Fail open if animation frames are interrupted or the user changes preferences.
+   setTimeout(finish,Math.min(1450,end+100));
    document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()});
-   const onReduce=()=>{if(reduced.matches)finish()};if(reduced.addEventListener)reduced.addEventListener('change',onReduce);else reduced.addListener(onReduce);
+   const onReduce=()=>{if(reduced.matches)finish()};
+   if(reduced.addEventListener)reduced.addEventListener('change',onReduce);else reduced.addListener(onReduce);
    window.addEventListener('pagehide',finish,{once:true});
  }catch(e){finish()}
 })();

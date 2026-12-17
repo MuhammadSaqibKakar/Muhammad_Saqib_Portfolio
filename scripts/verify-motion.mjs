@@ -27,8 +27,12 @@ try{
    assert.equal(await page.locator('.footer-brand').textContent(),'Saqib Kakar.com');
    assert.equal(await page.locator('.right-copy h2').textContent(),'FreelanceProjects.');
    if(motion){
-     assert.equal(await page.locator('html').getAttribute('data-hero-typing'),'running');
-     assert.ok(await page.locator('.hero-type-character').count()>100);
+     assert.ok(['running','complete'].includes(await page.locator('html').getAttribute('data-hero-typing')));
+     assert.equal(await page.locator('.hero-type-character,.hero-type-token').count(),0);
+     assert.equal(await page.locator('.orange-intro p').textContent(),'Software engineering.Practical ideas.Real-world impact.');
+     assert.equal(await page.evaluate(()=>{const h=CSS.highlights.get('hero-untyped');return document.documentElement.dataset.heroTyping==='complete'||!!h&&h.size>0}),true);
+     await page.waitForFunction(()=>document.documentElement.dataset.heroTyping==='complete',{},{timeout:1800});
+     assert.equal(await page.evaluate(()=>CSS.highlights.has('hero-untyped')),false);
    }else assert.equal(await page.locator('.hero-type-character').count(),0);
    const headline=page.locator('.hero-rotating-word');
    assert.equal(await headline.textContent(),'BUILD');
