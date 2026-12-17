@@ -159,3 +159,18 @@
 .hero-word .hero-word-window[data-state="rolling"] .hero-word-row{will-change:transform}
 @media(max-width:560px){.hero-word .hero-word-row{justify-content:flex-end}}
 @media(prefers-reduced-motion:reduce){.hero-word .hero-word-incoming{visibility:hidden}}
+
+/* Opening-only, genuine letter-by-letter typography. Full text retains its layout
+   and accessible reading order; only visual opacity changes, never the content. */
+@keyframes skTypeCharacter{from{opacity:0}to{opacity:1}}
+.hero-type-character{display:inline;animation:skTypeCharacter 1ms steps(1,end) var(--type-delay,0ms) both}
+.hero-type-token{white-space:nowrap}
+@keyframes skTypeFirstWord{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.hero-first-typing .hero-word-current .hero-rotating-word{animation:skTypeFirstWord .48s steps(5,end) .25s both}
+@keyframes skHeroTypeEntrance{from{translate:0 10px}to{translate:0 0}}
+.motion-ready.hero-typing-active .splash .hero-word{animation:skHeroTypeEntrance 1.15s var(--sk-ease) both}
+.motion-ready.hero-typing-active .splash .orange-intro,
+.motion-ready.hero-typing-active .splash .right-copy,
+.motion-ready.hero-typing-active .splash .splash-name{animation:skHeroTypeEntrance 1.1s var(--sk-ease) both}
+.motion-ready.hero-typing-active .splash .right-credential{animation:skHeroTypeEntrance 1.1s var(--sk-ease) both}
+@media(prefers-reduced-motion:reduce){.hero-type-character{animation:none!important;opacity:1!important}.hero-first-typing .hero-word-current .hero-rotating-word{animation:none!important;clip-path:none!important}}

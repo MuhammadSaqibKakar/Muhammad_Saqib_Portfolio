@@ -24,11 +24,18 @@ try{
    const motion=spec.reducedMotion==='no-preference';
    assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('motion-ready')),motion);
    assert.equal(await page.locator('.motion-footer-signature').textContent(),'SAQIBKAKAR.COM');
+   assert.equal(await page.locator('.footer-brand').textContent(),'Saqib Kakar.com');
+   assert.equal(await page.locator('.right-copy h2').textContent(),'FreelanceProjects.');
+   if(motion){
+     assert.equal(await page.locator('html').getAttribute('data-hero-typing'),'running');
+     assert.ok(await page.locator('.hero-type-character').count()>100);
+   }else assert.equal(await page.locator('.hero-type-character').count(),0);
    const headline=page.locator('.hero-rotating-word');
    assert.equal(await headline.textContent(),'BUILD');
    if(motion){await page.waitForFunction(()=>document.querySelector('.hero-word-window').dataset.state==='rolling',{},{timeout:9000});assert.equal(await headline.textContent(),'BUILD');assert.equal(await page.locator('.hero-next-word').textContent(),'CODE');await page.waitForFunction(()=>document.querySelector('.hero-rotating-word').textContent==='CODE'&&document.querySelector('.hero-word-window').dataset.state==='idle',{},{timeout:9000});assert.equal(await headline.count(),1);}
    else{await page.waitForTimeout(3700);assert.equal(await headline.textContent(),'BUILD');}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'headline overflow');
+   if(motion){await page.waitForFunction(()=>document.documentElement.dataset.heroTyping==='complete');assert.equal(await page.locator('.hero-type-character').count(),0);}
    const chapter=page.locator('.creative-chapter-button').nth(2);
    await chapter.scrollIntoViewIfNeeded();await chapter.click();
    await page.waitForFunction(()=>document.querySelector('.creative-stage').dataset.step==='2');
