@@ -26,7 +26,7 @@ try{
    assert.equal(await page.locator('.motion-footer-signature').textContent(),'SAQIBKAKAR.COM');
    const headline=page.locator('.hero-rotating-word');
    assert.equal(await headline.textContent(),'BUILD');
-   if(motion){await page.waitForFunction(()=>document.querySelector('.hero-rotating-word').textContent==='CODE',{},{timeout:9000});assert.equal(await headline.count(),1);}
+   if(motion){await page.waitForFunction(()=>document.querySelector('.hero-word-window').dataset.state==='rolling',{},{timeout:9000});assert.equal(await headline.textContent(),'BUILD');assert.equal(await page.locator('.hero-next-word').textContent(),'CODE');await page.waitForFunction(()=>document.querySelector('.hero-rotating-word').textContent==='CODE'&&document.querySelector('.hero-word-window').dataset.state==='idle',{},{timeout:9000});assert.equal(await headline.count(),1);}
    else{await page.waitForTimeout(3700);assert.equal(await headline.textContent(),'BUILD');}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'headline overflow');
    const chapter=page.locator('.creative-chapter-button').nth(2);

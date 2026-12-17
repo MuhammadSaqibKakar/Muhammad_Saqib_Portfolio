@@ -150,3 +150,12 @@
 @supports(font-size:1cqi){.motion-footer-signature>span{font-size:10.1cqi}}
 @media(max-width:560px){.motion-footer-signature>span{font-size:9.9vw}@supports(font-size:1cqi){.motion-footer-signature>span{font-size:10.1cqi}}}
 @media(prefers-reduced-motion:reduce){.hero-rotating-word{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* Fast, continuous vertical word reel; the two words share a single clipped window. */
+.hero-word .hero-word-window{position:relative;display:inline-block;vertical-align:top;width:var(--reel-width,2.84em);height:1.08em;overflow:hidden;text-align:left;line-height:1;isolation:isolate}
+.hero-word .hero-word-row{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;line-height:1;transform:translateY(0)}
+.hero-word .hero-word-incoming{transform:translateY(100%)}
+.hero-word .hero-rotating-word,.hero-word .hero-next-word{display:block;white-space:nowrap;font-size:var(--word-size,1em);letter-spacing:-.075em;line-height:1}
+.hero-word .hero-word-window[data-state="rolling"] .hero-word-row{will-change:transform}
+@media(max-width:560px){.hero-word .hero-word-row{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){.hero-word .hero-word-incoming{visibility:hidden}}
