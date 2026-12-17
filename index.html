@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/images/saqib-forward-facing-portrait.svg" as="image" type="image/svg+xml">
 <link rel="stylesheet" href="orange-home.css?v=20261215-forward-portrait-v18">
+<link rel="stylesheet" href="motion-home.css?v=20261217-1">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://saqibkakar.com/#person","name":"Muhammad Saqib Kakar","alternateName":"Saqib Kakar","url":"https://saqibkakar.com/","jobTitle":"Software Engineer","description":"Software Engineer and Web Developer in Quetta, Pakistan.","image":"https://saqibkakar.com/assets/images/saqib-orange-sunglasses-portrait.webp","homeLocation":{"@type":"Place","name":"Quetta, Balochistan, Pakistan"},"knowsAbout":["Software Engineering","Node.js","JavaScript","Full-Stack Web Development","Database Systems"],"sameAs":["https://github.com/MuhammadSaqibKakar","https://www.linkedin.com/in/muhammad-saqib-2273a337b/","https://www.youtube.com/@SaqibKakarYT"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Balochistan University of Information Technology, Engineering and Management Sciences (BUITEMS)"}},{"@type":"WebSite","@id":"https://saqibkakar.com/#website","url":"https://saqibkakar.com/","name":"Saqib Kakar","alternateName":"Muhammad Saqib Kakar","publisher":{"@id":"https://saqibkakar.com/#person"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://saqibkakar.com/#webpage","url":"https://saqibkakar.com/","name":"Saqib Kakar | Software Engineer & Web Developer in Quetta","isPartOf":{"@id":"https://saqibkakar.com/#website"},"about":{"@id":"https://saqibkakar.com/#person"},"inLanguage":"en"}]}
@@ -45,6 +46,7 @@
   <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" type="button">Menu</button>
   <a class="header-contact" href="https://wa.me/923148483925?text=Hello%20Saqib" target="_blank" rel="noopener noreferrer" aria-label="Let's talk on WhatsApp; Hello Saqib is prefilled">Let's talk ↗</a>
 </header>
+<div class="motion-progress" aria-hidden="true"><span></span></div>
 <main id="main">
   <section class="splash" aria-labelledby="hero-title">
     <div class="splash-shell">
@@ -95,6 +97,10 @@
     <p><strong>BS SE</strong> BUITEMS, Quetta · 2026</p>
   </div>
 
+  <aside class="motion-marquee" aria-label="Engineering disciplines: code, develop, engineer, innovate">
+    <div class="motion-marquee-window" aria-hidden="true"><div class="motion-marquee-track"><div class="motion-marquee-group"><span>CODE</span><i>✳</i><span>DEVELOP</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>INNOVATE</span><i>✳</i><span>CODE</span><i>✳</i><span>DEVELOP</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>INNOVATE</span><i>✳</i></div><div class="motion-marquee-group"><span>CODE</span><i>✳</i><span>DEVELOP</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>INNOVATE</span><i>✳</i><span>CODE</span><i>✳</i><span>DEVELOP</span><i>✳</i><span>ENGINEER</span><i>✳</i><span>INNOVATE</span><i>✳</i></div></div></div>
+    <button class="motion-marquee-toggle" type="button" aria-label="Pause moving text" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+  </aside>
   <section class="section selected-work" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="selected-intro reveal">
@@ -144,7 +150,8 @@
         </div>
       </article>
 
-      <div class="selected-project-list" aria-label="More featured engineering projects">
+      <div class="motion-gallery-tools"><div><span class="motion-gallery-label">MORE SELECTED WORK</span><span class="motion-gallery-count" aria-live="off">01 / 06</span></div><div class="motion-gallery-buttons"><button type="button" class="motion-gallery-prev" aria-label="Previous project" aria-controls="motion-gallery">←</button><button type="button" class="motion-gallery-next" aria-label="Next project" aria-controls="motion-gallery">→</button></div><div class="motion-gallery-progress" aria-hidden="true"><i></i></div></div>
+      <div class="selected-project-list" id="motion-gallery" aria-label="More featured engineering projects">
         <article class="selected-project selected-project-bukhari-pos reveal" aria-labelledby="selected-bukhari-pos">
           <a class="selected-project-visual" href="https://bukharihajibaba.com/pos" target="_blank" rel="noopener noreferrer" aria-label="Open the live private Bukhari POS sign-in page">
             <div class="selected-browser">
@@ -262,6 +269,21 @@
         <h2 id="experience-title">Experience behind the work.</h2>
         <p>I develop, support and maintain applications and data workflows for actual organizational needs. My earlier internship built a foundation in responsive web development and quality checks.</p>
         <a href="experience.html">View full professional timeline ↗</a>
+        <div class="motion-id-stage">
+          <div class="motion-id-orbit" aria-hidden="true"></div>
+          <div class="motion-id-lanyard" aria-hidden="true"><i></i></div>
+          <button type="button" class="motion-id" aria-label="Flip Saqib Kakar’s professional identity card" aria-pressed="false">
+            <span class="motion-id-tilt"><span class="motion-id-flip">
+              <span class="motion-id-face motion-id-front" aria-hidden="true">
+                <span class="motion-id-top"><span>SK<span class="motion-id-dot">.</span></span><span>ENGINEERING<br>PORTFOLIO</span></span>
+                <span class="motion-id-photo"><img src="assets/images/saqib-forward-facing-portrait.svg" width="765" height="771" loading="lazy" alt=""><span>SK</span></span>
+                <span class="motion-id-bottom"><strong>Saqib Kakar</strong><small>SOFTWARE ENGINEER</small><span class="motion-id-code">QUETTA · PAKISTAN <b>↗</b></span></span>
+              </span>
+              <span class="motion-id-face motion-id-back" aria-hidden="true"><span class="motion-id-top"><span>SK<span class="motion-id-dot">.</span></span><span>PROFILE<br>2026</span></span><span class="motion-id-back-body"><strong>Build.<br>Learn.<br>Repeat.</strong><small>BS SOFTWARE ENGINEERING<br>BUITEMS · 3.501 / 4.00</small></span><span class="motion-id-code">SAQIBKAKAR.COM <b>↗</b></span></span>
+            </span></span>
+          </button>
+          <span class="motion-id-hint">MOVE TO TILT · TAP TO FLIP</span>
+        </div>
       </div>
       <div class="exp-timeline reveal">
         <article class="exp-entry">
@@ -331,8 +353,9 @@
     <div class="wrap reveal"><span class="kicker" style="color:#ffe0c1">06 / CONTACT</span><h2 id="contact-title">Let's build something useful.</h2><p>Have a website, application, dashboard or software engineering opportunity in mind? Tell me what you're planning.</p><div class="contact-actions"><a href="contact.html">Discuss a project ↗</a><a href="https://wa.me/923148483925?text=Hello%20Saqib" target="_blank" rel="noopener noreferrer">WhatsApp · Hello Saqib ↗</a></div></div>
   </section>
 </main>
-<footer class="footer"><div class="wrap footer-row"><div><a href="index.html" class="footer-brand">Saqib Kakar<span>.</span></a><p>© 2026 Muhammad Saqib Kakar · Software Engineer · Quetta, Pakistan</p></div><div class="footer-links"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="certificates.html">Certificates</a><a href="https://github.com/MuhammadSaqibKakar" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/muhammad-saqib-2273a337b/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@SaqibKakarYT" target="_blank" rel="noopener noreferrer">YouTube</a><a href="privacy.html">Privacy</a></div></div></footer>
+<footer class="footer"><div class="motion-footer-signature" aria-hidden="true"><span>SAQIB KAKAR<span>.</span></span></div><div class="wrap footer-row"><div><a href="index.html" class="footer-brand">Saqib Kakar<span>.</span></a><p>© 2026 Muhammad Saqib Kakar · Software Engineer · Quetta, Pakistan</p></div><div class="footer-links"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="certificates.html">Certificates</a><a href="https://github.com/MuhammadSaqibKakar" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/muhammad-saqib-2273a337b/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.youtube.com/@SaqibKakarYT" target="_blank" rel="noopener noreferrer">YouTube</a><a href="privacy.html">Privacy</a></div></div></footer>
 <script src="premium-home.js?v=20261116" defer></script>
+<script src="motion-home.js?v=20261217-1" defer></script>
 <script src="cv-download.js?v=20260907-2" defer></script>
 </body>
 </html>

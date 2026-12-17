@@ -1,0 +1,85 @@
+/* Progressive motion layer — existing theme and content remain intact. */
+.motion-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:100;pointer-events:none;display:none}
+.motion-progress span{display:block;height:100%;background:linear-gradient(90deg,#f44b08,#ffbd63);transform:scaleX(0);transform-origin:left center}
+.motion-ready .motion-progress{display:block}
+@keyframes skHeroWord{from{opacity:0;clip-path:inset(100% 0 0 0);translate:0 24px}to{opacity:1;clip-path:inset(0);translate:0 0}}
+@keyframes skHeroPortrait{from{opacity:0;translate:0 22px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@keyframes skHeroCopy{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes skHeroSocial{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
+@keyframes skPulse{0%,100%{box-shadow:0 0 0 0 #f66a053d}55%{box-shadow:0 0 0 6px #f66a0500}}
+.motion-ready .splash .hero-word{animation:skHeroWord .85s cubic-bezier(.2,.8,.2,1) .10s both}
+.motion-ready .splash .hero-person{animation:skHeroPortrait 1.05s cubic-bezier(.16,1,.3,1) .08s both;transform-origin:bottom center}
+.motion-ready .splash .orange-intro{animation:skHeroCopy .65s cubic-bezier(.2,.8,.2,1) .34s both}
+.motion-ready .splash .right-copy{animation:skHeroCopy .7s cubic-bezier(.2,.8,.2,1) .25s both}
+.motion-ready .splash .splash-name,.motion-ready .splash .right-credential{animation:skHeroCopy .7s cubic-bezier(.2,.8,.2,1) .48s both}
+.motion-ready .hero-social-rail .rail-link{animation:skHeroSocial .5s cubic-bezier(.2,.8,.2,1) calc(.38s + var(--motion-order,0)*.06s) both}
+.motion-ready .right-kicker i{animation:skPulse 2.8s ease-out 1.3s 3}
+.motion-ready .reveal{transition:opacity .65s ease,transform .82s cubic-bezier(.2,.8,.2,1);transform:translateY(24px)}
+.motion-ready .reveal.visible{transform:none}
+.motion-marquee{position:relative;overflow:hidden;margin:clamp(24px,4vw,56px) 0 0;background:#1d1714;color:#f9efe4;border-block:1px solid #33221a;display:flex;align-items:center;padding:15px 0}
+.motion-marquee-window{min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.motion-marquee-track,.motion-marquee-group{display:flex;align-items:center;flex-shrink:0;width:max-content}
+.motion-marquee-track{transform:translateX(0)}
+.motion-marquee-group{gap:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px);white-space:nowrap}
+.motion-marquee-group span{font-size:clamp(1.3rem,3.2vw,3.15rem);font-weight:900;letter-spacing:-.06em;line-height:1.12}
+.motion-marquee-group i{font-size:clamp(1rem,2vw,1.75rem);font-style:normal;color:#ff8129}
+@keyframes skTicker{to{transform:translateX(-50%)}}
+.motion-ready .motion-marquee-track{animation:skTicker 33s linear infinite}
+.motion-marquee:hover .motion-marquee-track,.motion-marquee:focus-within .motion-marquee-track,.motion-marquee.is-paused .motion-marquee-track{animation-play-state:paused}
+.motion-marquee-toggle{display:none;background:transparent;color:#f9efe4;border:1px solid #6b5547;border-radius:50%;margin:0 18px 0 8px;width:40px;height:40px;flex:0 0 40px;font-size:1rem;line-height:1}
+.motion-ready .motion-marquee-toggle{display:grid;place-items:center}
+.motion-gallery-tools{display:none}
+@media(min-width:981px){
+ .motion-ready #work .motion-gallery-tools{display:flex;position:relative;align-items:center;justify-content:space-between;gap:18px;padding:30px 0 15px;margin-top:10px}
+ .motion-gallery-label,.motion-gallery-count{font:700 .66rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.075em;color:#766456}
+ .motion-gallery-count{display:inline-block;color:#ad4d21;margin-left:16px}
+ .motion-gallery-buttons{display:flex;gap:10px}
+ .motion-gallery-buttons button{display:grid;place-items:center;width:46px;height:46px;background:transparent;border:1px solid #cfc2b6;border-radius:50%;color:#221a14;font-size:1.4rem;line-height:1;transition:background .2s,color .2s,border-color .2s}
+ .motion-gallery-buttons button:not(:disabled):hover{background:#211a15;color:white;border-color:#211a15}
+ .motion-gallery-buttons button:disabled{opacity:.35;cursor:default}
+ .motion-gallery-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#ded5cc;overflow:hidden}
+ .motion-gallery-progress i{display:block;background:#ec701f;width:16.6667%;height:100%;transform-origin:left;transition:width .2s}
+ .motion-ready #work .selected-project-list{display:flex;gap:22px;margin-top:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#bd8e6e #eae1d8;padding:0 0 12px}
+ .motion-ready #work .selected-project-list .selected-project{flex:0 0 min(89%,1050px);min-width:0;min-height:0;scroll-snap-align:start;scroll-snap-stop:normal;opacity:1;transform:none}
+ .motion-ready #work .selected-project-list .selected-project .selected-project-info{min-width:0}
+ .motion-ready #work .selected-project-list .selected-project .selected-project-visual{min-width:0}
+ .motion-ready #work .selected-project-list .selected-project:last-child{scroll-snap-align:end}
+}
+.motion-id-stage{position:relative;isolation:isolate;perspective:1200px;display:grid;justify-items:center;align-content:end;min-height:455px;max-width:390px;margin-top:35px;padding:80px 14px 16px}
+.motion-id-orbit{position:absolute;z-index:-1;inset:45px 0 15px;background:radial-gradient(ellipse,#e76e2833 0%,transparent 68%);border-radius:50%}
+.motion-id-lanyard{position:absolute;top:0;left:50%;height:96px;width:32px;transform:translateX(-50%);background:repeating-linear-gradient(0deg,#25201d 0px,#25201d 3px,#332925 4px,#332925 6px);border:1px solid #a4775b;border-radius:4px 4px 12px 12px;box-shadow:0 12px 20px #0005}
+.motion-id-lanyard:before{content:"SK";position:absolute;top:13px;left:0;width:100%;text-align:center;font:700 .8rem "IBM Plex Mono",monospace;color:#f5945b}
+.motion-id-lanyard i{position:absolute;left:50%;bottom:-14px;width:18px;height:25px;transform:translateX(-50%);border:3px solid #b8a79a;border-radius:8px;background:#392e26;box-shadow:0 4px 7px #0005}
+.motion-id{position:relative;display:block;width:min(100%,248px);height:auto;aspect-ratio:248/326;padding:0;background:transparent;color:#fff;border:0;border-radius:18px;perspective:950px;text-align:left;touch-action:pan-y}
+.motion-id-tilt,.motion-id-flip{display:block;position:absolute;inset:0;transform-style:preserve-3d;border-radius:inherit}
+.motion-id-tilt{transform:rotateX(var(--id-rx,0deg)) rotateY(var(--id-ry,0deg));transition:transform .55s cubic-bezier(.19,1,.22,1)}
+.motion-id.is-tilting .motion-id-tilt{transition:transform .12s ease-out}
+.motion-id-flip{transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.motion-id.is-flipped .motion-id-flip{transform:rotateY(180deg)}
+.motion-id-face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #f9af706b;box-shadow:0 24px 45px #0006;padding:17px;background:linear-gradient(145deg,#34241c,#171210 55%,#291811)}
+.motion-id-face:before{content:"";position:absolute;top:8px;left:50%;width:32px;height:5px;transform:translateX(-50%);background:#0b0807;border-radius:20px;border:1px solid #ad8066}
+.motion-id-top{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-top:5px;z-index:1}
+.motion-id-top>span:first-child{font-size:1.8rem;font-weight:900;letter-spacing:-.12em;line-height:1}
+.motion-id-dot{color:#ff792c}
+.motion-id-top>span:last-child{color:#e6b591;font:600 .54rem/1.4 "IBM Plex Mono",monospace;text-align:right;letter-spacing:.045em}
+.motion-id-photo{display:block;position:relative;height:154px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#ffab48,#d95108 60%,#78250e);border-radius:10px;border:1px solid #bd6d39;margin:7px 0}
+.motion-id-photo img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:87%;height:100%;object-fit:contain;object-position:bottom;z-index:1}
+.motion-id-photo>span{position:absolute;left:0;right:0;top:15%;text-align:center;font-size:5.6rem;font-weight:900;letter-spacing:-.1em;color:#ffffff30;line-height:1}
+.motion-id-bottom{display:flex;flex-direction:column}
+.motion-id-bottom strong{font-size:1.25rem;letter-spacing:-.045em;line-height:1.15}
+.motion-id-bottom small,.motion-id-back-body small{font:600 .59rem/1.5 "IBM Plex Mono",monospace;color:#f0ad7e;letter-spacing:.055em;margin-top:5px}
+.motion-id-code{display:flex;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid #e19b663b;padding-top:9px;margin-top:9px;font:600 .54rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.03em;color:#cbb7a9}
+.motion-id-code b{font-size:.9rem;color:#fb9e62}
+.motion-id-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 80% 70%,#843710,#261910 65%)}
+.motion-id-back-body{display:flex;flex-direction:column;gap:16px}
+.motion-id-back-body strong{font-size:2.65rem;font-weight:900;line-height:.92;letter-spacing:-.07em;color:#fff2e3}
+.motion-id-hint{font:600 .6rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.08em;color:#bd9d87;margin-top:19px;display:none;text-align:center}
+.motion-ready .motion-id-hint{display:block}
+.motion-footer-signature{overflow:hidden;width:min(1190px,calc(100% - 52px));margin:0 auto 25px;padding:clamp(20px,4vw,45px) 0 10px;border-bottom:1px solid #594335;line-height:.86;color:#f6e9dc;font-size:clamp(2.3rem,9.1vw,9rem);font-weight:900;letter-spacing:-.08em;white-space:nowrap}
+.motion-footer-signature>span{display:block;transform-origin:left center}
+.motion-footer-signature>span>span{color:#ff812b}
+.motion-ready .motion-footer-signature>span{opacity:0;translate:0 28px;transition:opacity .65s,translate .85s cubic-bezier(.2,.8,.2,1)}
+.motion-ready .motion-footer-signature.is-visible>span{opacity:1;translate:0 0}
+@media(max-width:980px){.motion-id-stage{min-height:410px;margin-top:22px}.motion-id-lanyard{height:80px}.motion-marquee{margin-top:25px;padding:12px 0}}
+@media(max-width:560px){.motion-id-stage{max-width:100%;min-height:390px;padding-top:72px;margin-top:20px}.motion-id{width:218px}.motion-id-photo{height:125px}.motion-id-face{padding:14px}.motion-id-lanyard{height:75px}.motion-id-bottom strong{font-size:1.12rem}.motion-id-back-body strong{font-size:2.1rem}.motion-footer-signature{width:calc(100% - 32px);font-size:clamp(2.3rem,10vw,4rem)}.motion-marquee-toggle{width:34px;height:34px;flex-basis:34px;margin-right:10px}}
+@media(prefers-reduced-motion:reduce){.motion-progress,.motion-marquee-toggle,.motion-gallery-tools{display:none!important}.motion-marquee-track{animation:none!important}.motion-ready .motion-footer-signature>span{opacity:1;translate:none}.motion-ready .reveal{opacity:1;transform:none}.motion-id-tilt,.motion-id-flip{transition:none!important}}
