@@ -29,7 +29,7 @@
      entry.el.normalize();
    }
    reel?.classList.remove('hero-first-typing');
-   root.classList.remove('hero-typing-active');
+   // Retain the entrance class so the old fade animation cannot restart.
    root.dataset.heroTyping='complete';
  }
  try{
