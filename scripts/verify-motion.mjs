@@ -1,0 +1,37 @@
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve,extname,sep } from 'node:path';
+import assert from 'node:assert/strict';
+const base=resolve('.');
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpeg':'image/jpeg'};
+const server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');const f=resolve(base,'.'+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname)));if(!f.startsWith(base+sep))throw Error('invalid path');const bytes=await readFile(f);res.writeHead(200,{'Content-Type':mime[extname(f)]||'application/octet-stream'});res.end(bytes)}catch{res.writeHead(404);res.end('Not found')}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const url='http://127.0.0.1:'+server.address().port+'/';
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ for(const spec of [{width:1440,height:900,reducedMotion:'no-preference'},{width:390,height:844,reducedMotion:'no-preference'},{width:1440,height:900,reducedMotion:'reduce'}]){
+   const page=await browser.newPage({viewport:{width:spec.width,height:spec.height},reducedMotion:spec.reducedMotion});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   // The motion layer must also work without network-hosted fonts.
+   await page.route(/^https?:\/\//,r=>r.request().url().startsWith(url)?r.continue():r.abort());
+   await page.goto(url,{waitUntil:'load'});
+   await page.waitForFunction(()=>document.querySelector('.hero-person').complete);
+   assert.equal(await page.locator('.hero-person').evaluate(e=>e.naturalWidth>0),true);
+   assert.equal(await page.locator('.selected-feature,.selected-project').count(),8);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'page overflow at '+spec.width);
+   const motion=spec.reducedMotion==='no-preference';
+   assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('motion-ready')),motion);
+   const card=page.locator('.motion-id');await card.scrollIntoViewIfNeeded();await card.click();assert.equal(await card.getAttribute('aria-pressed'),'true');await card.click();assert.equal(await card.getAttribute('aria-pressed'),'false');
+   if(motion){
+     const pause=page.locator('.motion-marquee-toggle');await pause.scrollIntoViewIfNeeded();await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'false');
+   }
+   if(spec.width>980&&motion){
+     const gallery=page.locator('#motion-gallery'),next=page.locator('.motion-gallery-next');await next.scrollIntoViewIfNeeded();await next.click();await page.waitForFunction(()=>document.querySelector('#motion-gallery').scrollLeft>100&&document.querySelector('.motion-gallery-count').textContent.startsWith('02'));await page.waitForFunction(()=>!document.querySelector('#motion-gallery').classList.contains('is-moving'));await gallery.focus();await page.keyboard.press('End');await page.waitForFunction(()=>document.querySelector('.motion-gallery-count').textContent.startsWith('06')&&!document.querySelector('#motion-gallery').classList.contains('is-moving'));
+     assert.equal(await next.isDisabled(),true);
+   }else assert.equal(await page.locator('.motion-gallery-tools').isVisible(),false);
+   await page.locator('footer').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.motion-footer-signature').classList.contains('is-visible'));
+   assert.deepEqual(errors,[]);await page.close();console.log('Motion browser checks passed:',spec);
+ }
+}finally{if(browser)await browser.close();server.close()}

@@ -17,6 +17,13 @@ jobs:
           node --check cv-download.js
           node --check premium-home.js
           node --check motion-home.js
+          node --check scripts/verify-motion.mjs
           node --check scripts/verify-site.mjs
       - name: Validate static pages and assets
         run: node scripts/verify-site.mjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify desktop, mobile and reduced motion in Chromium
+        run: node scripts/verify-motion.mjs

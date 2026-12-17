@@ -83,3 +83,54 @@
 @media(max-width:980px){.motion-id-stage{min-height:410px;margin-top:22px}.motion-id-lanyard{height:80px}.motion-marquee{margin-top:25px;padding:12px 0}}
 @media(max-width:560px){.motion-id-stage{max-width:100%;min-height:390px;padding-top:72px;margin-top:20px}.motion-id{width:218px}.motion-id-photo{height:125px}.motion-id-face{padding:14px}.motion-id-lanyard{height:75px}.motion-id-bottom strong{font-size:1.12rem}.motion-id-back-body strong{font-size:2.1rem}.motion-footer-signature{width:calc(100% - 32px);font-size:clamp(2.3rem,10vw,4rem)}.motion-marquee-toggle{width:34px;height:34px;flex-basis:34px;margin-right:10px}}
 @media(prefers-reduced-motion:reduce){.motion-progress,.motion-marquee-toggle,.motion-gallery-tools{display:none!important}.motion-marquee-track{animation:none!important}.motion-ready .motion-footer-signature>span{opacity:1;translate:none}.motion-ready .reveal{opacity:1;transform:none}.motion-id-tilt,.motion-id-flip{transition:none!important}}
+
+/* Motion v2: coherent easing, continuous progress, native scrolling and spring interactions. */
+:root{--sk-ease:cubic-bezier(.22,1,.36,1)}
+@keyframes skHeroWordV2{from{opacity:0;translate:0 35px;clip-path:inset(0 0 100% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
+@keyframes skHeroPortraitV2{from{opacity:0;translate:0 24px;scale:1.025}to{opacity:1;translate:0 0;scale:1}}
+@keyframes skHeroCopyV2{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+.motion-ready .splash .hero-word{animation:skHeroWordV2 .95s var(--sk-ease) .10s both}
+.motion-ready .splash .hero-person{animation:skHeroPortraitV2 1.15s var(--sk-ease) .03s both}
+.motion-ready .splash .right-copy{animation:skHeroCopyV2 .85s var(--sk-ease) .27s both}
+.motion-ready .splash .orange-intro{animation:skHeroCopyV2 .85s var(--sk-ease) .35s both}
+.motion-ready .splash .splash-name,.motion-ready .splash .right-credential{animation:skHeroCopyV2 .85s var(--sk-ease) .46s both}
+.motion-ready .hero-social-rail .rail-link{animation-duration:.72s;animation-timing-function:var(--sk-ease)}
+.motion-ready .reveal{transition:opacity .75s var(--sk-ease),transform .95s var(--sk-ease);transform:translateY(26px);transition-delay:var(--reveal-delay,0ms)}
+.motion-ready .reveal.visible{transform:none}
+.motion-ready .reveal:focus-within{opacity:1;transform:none;transition-delay:0ms}
+.motion-ready .motion-progress span{will-change:transform}
+.motion-ready .motion-marquee-track{animation-duration:var(--ticker-duration,38s)}
+.motion-marquee.is-offscreen .motion-marquee-track,.motion-marquee.is-document-hidden .motion-marquee-track{animation-play-state:paused}
+.motion-marquee .motion-marquee-toggle{transition:background .3s var(--sk-ease),border-color .3s var(--sk-ease)}
+.motion-marquee-toggle:hover{background:#4a2c1e;border-color:#c77b49}
+.motion-id-tilt,.motion-id.is-tilting .motion-id-tilt{transition:none;transform:rotateX(var(--id-rx,0deg)) rotateY(var(--id-ry,0deg))}
+.motion-id{transform:translate3d(var(--id-x,0px),var(--id-y,0px),0) rotate(var(--id-rz,0deg));transform-origin:center top}
+.motion-id-lanyard{transform:translateX(-50%) rotate(var(--strap-rz,0deg));transform-origin:center top}
+.motion-ready .motion-id{cursor:grab}
+.motion-ready .motion-id.is-dragging{cursor:grabbing;user-select:none}
+.motion-id-flip{transition:transform .9s var(--sk-ease)}
+.motion-id-face:after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--id-light-x,50%) var(--id-light-y,20%),#ffcc9120,transparent 58%);pointer-events:none;opacity:.85}
+.motion-id-top,.motion-id-photo,.motion-id-bottom,.motion-id-back-body,.motion-id-code{position:relative}
+.motion-id-photo img{user-select:none;-webkit-user-drag:none}
+.motion-footer-signature{line-height:1.04}
+.motion-ready .motion-footer-signature>span{translate:0 45%;transition:opacity .75s var(--sk-ease),translate 1.05s var(--sk-ease)}
+.motion-ready .motion-footer-signature.is-visible>span{translate:0 0}
+.motion-ready .selected-feature-art img,.motion-ready .selected-project-visual .selected-browser,.motion-ready .cert-tile,.motion-ready .selected-project-links a,.motion-ready .selected-feature-actions a{transition-timing-function:var(--sk-ease);transition-duration:.55s}
+.motion-ready .tech-pills span{transition:background .3s var(--sk-ease),color .3s var(--sk-ease),transform .3s var(--sk-ease)}
+@media(hover:hover) and (pointer:fine){
+ .motion-ready .tech-pills span:hover{transform:translateY(-3px);background:#2b211a;color:#fff7ef}
+ .motion-ready .hero-social-rail .rail-link:hover{translate:0 -3px;transition:translate .3s var(--sk-ease)}
+}
+@media(min-width:981px){
+ .motion-ready #work .selected-project-list{scroll-snap-type:x proximity;scroll-behavior:auto;align-items:stretch;gap:clamp(18px,2vw,28px);cursor:grab;scroll-padding-inline:0}
+ .motion-ready #work .selected-project-list.is-moving,.motion-ready #work .selected-project-list.is-dragging{scroll-snap-type:none;scroll-behavior:auto}
+ .motion-ready #work .selected-project-list.is-dragging,.motion-ready #work .selected-project-list.is-dragging *{cursor:grabbing!important;user-select:none!important}
+ .motion-ready #work .selected-project-list .selected-project{flex:0 0 min(89%,1050px);transition:none}
+ .motion-ready #work .selected-project-list .selected-project img{-webkit-user-drag:none}
+ .motion-ready #work .selected-project-list:focus-visible{outline:2px solid #f66a05;outline-offset:5px}
+ .motion-gallery-progress i{width:100%;transform:scaleX(var(--gallery-progress,.1667));transition:none}
+ .motion-gallery-buttons button{transition:background .35s var(--sk-ease),color .35s var(--sk-ease),transform .35s var(--sk-ease),border-color .35s var(--sk-ease)}
+ .motion-gallery-buttons button:not(:disabled):active{transform:scale(.92)}
+}
+@media(max-width:560px){.motion-ready .reveal{transform:translateY(14px);transition-duration:.65s,.8s}.motion-ready .reveal.visible{transform:none}.motion-id-hint{font-size:.56rem}}
+@media(prefers-reduced-motion:reduce){.motion-id,.motion-id-tilt,.motion-id-lanyard{transform:none!important}.motion-id-lanyard{transform:translateX(-50%)!important}.motion-ready .reveal{opacity:1!important;transform:none!important}}
