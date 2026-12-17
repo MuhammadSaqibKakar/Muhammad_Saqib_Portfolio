@@ -59,3 +59,23 @@ body{background:#f7f5f0;color:var(--text);font-family:"Manrope",system-ui,sans-s
 .site-footer strong{color:#291d16}.footer-links a{color:#aa4d15}.site-footer .copyright{color:#988478}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#d76c19}
 @media(max-width:768px){.site-header{width:calc(100% - 26px);padding:11px 14px}.logo{font-size:1.13rem}.nav-links{background:#fffdf8;border:1px solid #eadccd;box-shadow:0 17px 40px rgba(60,32,11,.12)}.experience-entry{padding:19px}.cert-head{padding:20px}}
+
+/* Small-screen safeguards for the portfolio's secondary pages. */
+@media(max-width:768px){
+ html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+ body{min-width:0}
+ .page,.hero{width:calc(100% - 32px);max-width:100%;min-width:0}
+ .site-header{width:calc(100% - 26px);max-width:100%;min-width:0}
+ .site-header .menu-toggle{min-height:44px;min-width:44px}
+ .nav-links{max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+ .nav-links a{min-height:44px}
+ .case-study,.case-copy,.contact-card,.privacy-content,.experience-entry,.cert-head{min-width:0;max-width:100%;overflow-wrap:break-word}
+ .case-copy{grid-template-columns:minmax(0,1fr)}
+ .case-study figure{margin:18px 0;min-width:0}
+ .case-study figure img{max-width:100%;height:auto}
+ .case-jump a,.hero-actions .btn,.contact-form button{min-height:44px;max-width:100%;white-space:normal}
+ .contact-form input,.contact-form textarea,.contact-form select{font-size:16px;max-width:100%;min-width:0}
+ .page-head h1,.case-study h2{overflow-wrap:anywhere}
+ .footer-links{flex-wrap:wrap}
+}
+@media(max-width:380px){.page,.hero{width:calc(100% - 24px)}.case-study,.contact-card,.privacy-content{padding:16px}}

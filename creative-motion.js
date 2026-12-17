@@ -43,7 +43,7 @@
    n.el.addEventListener('pointermove',e=>{if(!enabled||!pointer.matches||e.pointerType==='touch')return;const r=n.el.getBoundingClientRect();n.tx=clamp((e.clientX-r.left-r.width/2)*.13,-8,8);n.ty=clamp((e.clientY-r.top-r.height/2)*.16,-5,5);request()},{passive:true});
    const clear=()=>{n.tx=n.ty=0;request()};n.el.addEventListener('pointerleave',clear);n.el.addEventListener('blur',clear);
  }
- chapters.forEach((c,i)=>c.querySelector('button')?.addEventListener('click',()=>{activate(i);if(enabled&&sticky.matches)c.scrollIntoView({block:'center',behavior:'smooth'})}));
+ chapters.forEach((c,i)=>c.querySelector('button')?.addEventListener('click',()=>{activate(i);if(enabled&&sticky.matches)c.scrollIntoView({block:'center',behavior:'smooth'});else if(stage&&matchMedia('(max-width:980px)').matches){const r=stage.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)stage.scrollIntoView({block:'center',behavior:enabled?'smooth':'instant'})}}));
  if(stage){
    if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;stage.classList.toggle('is-inview',visible);scrollDirty=true;request()},{rootMargin:'120px'}).observe(document.querySelector('.creative-process-grid'))}
    else{visible=true;stage.classList.add('is-inview')}

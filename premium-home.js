@@ -26,7 +26,7 @@
       if (event.target instanceof Element && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) closeMenu();
+      if (getComputedStyle(toggle).display === "none") closeMenu();
     });
   }
 
@@ -43,7 +43,7 @@
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.06, rootMargin: "0px 0px 45px 0px" });
+    }, { threshold: 0.02, rootMargin: "0px 0px 100px 0px" });
     sections.forEach(section => observer.observe(section));
   }
 })();

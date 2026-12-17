@@ -21,6 +21,7 @@ jobs:
           node --check hero-words.js
           node --check hero-typing.js
           node --check scripts/verify-motion.mjs
+          node --check scripts/verify-mobile.mjs
           node --check scripts/verify-site.mjs
       - name: Validate static pages and assets
         run: node scripts/verify-site.mjs
@@ -30,3 +31,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Verify desktop, mobile and reduced motion in Chromium
         run: node scripts/verify-motion.mjs
+      - name: Verify small phones, tablets, landscape and secondary pages
+        run: node scripts/verify-mobile.mjs
