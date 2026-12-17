@@ -20,7 +20,7 @@ try{
   const layout=await page.evaluate(()=>{
    const rect=s=>document.querySelector(s).getBoundingClientRect();
    const top=rect('.splash-orange'),portrait=rect('.hero-person'),intro=rect('.orange-intro'),title=rect('.hero-word'),name=rect('.splash-name'),copy=rect('.right-copy'),social=rect('.hero-social-rail'),credential=rect('.right-credential');
-   return {portraitInside:portrait.left>=top.left-1&&portrait.right<=top.right+1&&portrait.bottom<=top.bottom+1,copyAfter:copy.top>=top.bottom-1,socialAfter:social.top>=copy.bottom-1,credentialAfter:credential.top>=social.bottom-1,titleBeforeIntro:title.bottom<=intro.top+1,introBeforeName:intro.bottom<=name.top+2,icons:[...document.querySelectorAll('.hero-social-rail .rail-link')].every(x=>x.getBoundingClientRect().width>=43&&x.getBoundingClientRect().height>=43)};
+   return {compactOrange:innerWidth>560||top.height<=391,portraitInside:portrait.left>=top.left-1&&portrait.right<=top.right+1&&portrait.bottom<=top.bottom+1,copyAfter:copy.top>=top.bottom-1,socialAfter:social.top>=copy.bottom-1,credentialAfter:credential.top>=social.bottom-1,titleBeforeIntro:title.bottom<=intro.top+1,introBeforeName:intro.bottom<=name.top+2,icons:[...document.querySelectorAll('.hero-social-rail .rail-link')].every(x=>x.getBoundingClientRect().width>=43&&x.getBoundingClientRect().height>=43)};
   });
   for(const [k,v] of Object.entries(layout))assert.equal(v,true,k+' '+width);
   const menu=page.locator('.site-header .menu-toggle');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');assert.equal(await page.locator('.nav-list').isVisible(),true);await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'false');

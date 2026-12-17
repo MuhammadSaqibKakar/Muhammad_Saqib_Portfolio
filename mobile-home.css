@@ -101,3 +101,29 @@
  .certs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:980px) and (prefers-reduced-motion:reduce){.motion-ready .reveal{opacity:1!important;transform:none!important}}
+
+/* Compact phone hero: eliminate the tall empty orange band, keep the
+   approved portrait and right-side copy. Tablet and desktop are untouched. */
+@media(max-width:560px){
+ .splash-shell{grid-template-rows:clamp(320px,83vw,390px) auto auto auto}
+ .splash-shell .splash-orange .hero-word{top:76px;right:5%;width:43%;max-width:43%;font-size:clamp(2.2rem,10.8vw,3.65rem);text-align:left}
+ .splash-shell .hero-word .hero-word-row{justify-content:flex-start}
+ .splash-shell .splash-orange .orange-intro{top:clamp(125px,33vw,152px);right:5%;width:43%;max-width:43%}
+ .splash-shell .orange-intro p{font-size:clamp(.74rem,2.7vw,.98rem);line-height:1.45;margin:0 0 10px}
+ .splash-shell .orange-intro a{min-height:44px;padding:9px 12px;box-shadow:0 5px 14px #58230120}
+ .splash-shell .hero-person{width:55%;height:96%;align-self:end;object-position:bottom center}
+ .splash-shell .splash-name{margin:0 5% 12px 0;width:43%;max-width:43%;line-height:1.35}
+ .splash-shell .splash-name small{line-height:1.35;margin-top:3px}
+ .splash-shell .right-copy{padding-top:20px;padding-bottom:3px}
+ .splash-shell .right-copy h2{margin:8px 0 9px;font-size:clamp(1.85rem,7.4vw,2.6rem)}
+ .splash-shell .right-copy p{margin-bottom:4px;line-height:1.55}
+ .splash-shell .hero-social-rail{padding-top:7px;padding-bottom:12px}
+ .splash-shell .right-credential{margin-bottom:18px}
+}
+@media(max-width:380px){
+ .splash-shell{grid-template-rows:330px auto auto auto}
+ .splash-shell .splash-orange .hero-word{top:75px;right:4.5%;width:45%;max-width:45%;font-size:clamp(1.95rem,10.5vw,2.65rem)}
+ .splash-shell .splash-orange .orange-intro{top:120px;right:4.5%;width:45%;max-width:45%}
+ .splash-shell .hero-person{width:53%;height:96%}
+ .splash-shell .splash-name{width:45%;max-width:45%;margin-right:4.5%}
+}
