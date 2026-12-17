@@ -23,13 +23,18 @@ try{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'page overflow at '+spec.width);
    const motion=spec.reducedMotion==='no-preference';
    assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('motion-ready')),motion);
+   const chapter=page.locator('.creative-chapter-button').nth(2);
+   await chapter.scrollIntoViewIfNeeded();await chapter.click();
+   await page.waitForFunction(()=>document.querySelector('.creative-stage').dataset.step==='2');
+   assert.equal(await chapter.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'process overflow');
    const card=page.locator('.motion-id');await card.scrollIntoViewIfNeeded();await card.click();assert.equal(await card.getAttribute('aria-pressed'),'true');await card.click();assert.equal(await card.getAttribute('aria-pressed'),'false');
    if(motion){
      const pause=page.locator('.motion-marquee-toggle');await pause.scrollIntoViewIfNeeded();await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'false');
    }
    if(spec.width>980&&motion){
      const gallery=page.locator('#motion-gallery'),next=page.locator('.motion-gallery-next');await next.scrollIntoViewIfNeeded();await next.click();await page.waitForFunction(()=>document.querySelector('#motion-gallery').scrollLeft>100&&document.querySelector('.motion-gallery-count').textContent.startsWith('02'));await page.waitForFunction(()=>!document.querySelector('#motion-gallery').classList.contains('is-moving'));await gallery.focus();await page.keyboard.press('End');await page.waitForFunction(()=>document.querySelector('.motion-gallery-count').textContent.startsWith('06')&&!document.querySelector('#motion-gallery').classList.contains('is-moving'));
-     assert.equal(await next.isDisabled(),true);
+     await page.waitForFunction(()=>document.querySelector('.motion-gallery-next').disabled);
    }else assert.equal(await page.locator('.motion-gallery-tools').isVisible(),false);
    await page.locator('footer').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.motion-footer-signature').classList.contains('is-visible'));
    assert.deepEqual(errors,[]);await page.close();console.log('Motion browser checks passed:',spec);

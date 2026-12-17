@@ -8,7 +8,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Validate JavaScript syntax
@@ -17,6 +17,7 @@ jobs:
           node --check cv-download.js
           node --check premium-home.js
           node --check motion-home.js
+          node --check creative-motion.js
           node --check scripts/verify-motion.mjs
           node --check scripts/verify-site.mjs
       - name: Validate static pages and assets
