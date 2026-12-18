@@ -87,7 +87,7 @@
 /* Motion v2: coherent easing, continuous progress, native scrolling and spring interactions. */
 :root{--sk-ease:cubic-bezier(.22,1,.36,1)}
 @keyframes skHeroWordV2{from{opacity:0;translate:0 35px;clip-path:inset(0 0 100% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}
-@keyframes skHeroPortraitV2{from{opacity:0;translate:0 24px;scale:1.025}to{opacity:1;translate:0 0;scale:1}}
+@keyframes skHeroPortraitV2{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
 @keyframes skHeroCopyV2{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 .motion-ready .splash .hero-word{animation:skHeroWordV2 .95s var(--sk-ease) .10s both}
 .motion-ready .splash .hero-person{animation:skHeroPortraitV2 1.15s var(--sk-ease) .03s both}
@@ -138,7 +138,7 @@
 /* Calm hero timing and single-word typography rotation. */
 @keyframes skHeroWordV3{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 .motion-ready .splash .hero-word{animation:skHeroWordV3 1.28s var(--sk-ease) .14s both}
-.motion-ready .splash .hero-person{animation-duration:1.45s;animation-delay:.07s}
+.motion-ready .splash .hero-person{animation-duration:.95s;animation-delay:0s}
 .motion-ready .splash .right-copy{animation-duration:1.06s;animation-delay:.32s}
 .motion-ready .splash .orange-intro{animation-duration:1.10s;animation-delay:.4s}
 .motion-ready .splash .splash-name,.motion-ready .splash .right-credential{animation-duration:1.12s;animation-delay:.5s}
@@ -163,10 +163,16 @@
 /* Fast, layout-stable typewriter: CSS Custom Highlight hides only the
    unrevealed glyphs in the original text nodes. No character wrappers. */
 ::highlight(hero-untyped){color:transparent;text-shadow:none}
-@keyframes skHeroTypeEntrance{from{translate:0 8px}to{translate:0 0}}
-.motion-ready.hero-typing-active .splash .hero-word{animation:skHeroTypeEntrance .8s var(--sk-ease) both}
-.motion-ready.hero-typing-active .splash .orange-intro,
-.motion-ready.hero-typing-active .splash .right-copy,
-.motion-ready.hero-typing-active .splash .splash-name,
-.motion-ready.hero-typing-active .splash .right-credential{animation:skHeroTypeEntrance .8s var(--sk-ease) both}
+@keyframes skHeroTypeEntrance{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready.hero-typing-active .splash :is(.hero-word,.orange-intro,.right-copy,.splash-name,.right-credential){animation:skHeroTypeEntrance .64s var(--sk-ease) both}
+ .motion-ready.hero-typing-active .splash .orange-intro{animation-delay:.08s}
+ .motion-ready.hero-typing-active .splash .splash-name{animation-delay:.16s}
+ .motion-ready.hero-typing-active .splash .right-credential{animation-delay:.12s}
+ .orange-intro a span{transition:translate .3s var(--sk-ease)}
+ .orange-intro a:is(:focus-visible,:active) span{translate:2px -2px}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .orange-intro a:hover span{translate:2px -2px}
+}
 @media(prefers-reduced-motion:reduce){::highlight(hero-untyped){color:inherit;text-shadow:inherit}}

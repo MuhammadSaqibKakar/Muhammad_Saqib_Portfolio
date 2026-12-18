@@ -29,8 +29,12 @@
    if(typeof current.animate!=='function'){settle(target);schedule();return}
    rolling=true;reel.dataset.state='rolling';
    try{
-     const options={duration:ROLL,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'};
-     animations=[current.animate([{transform:'translateY(0%)'},{transform:'translateY(-100%)'}],options),incoming.animate([{transform:'translateY(100%)'},{transform:'translateY(0%)'}],options)];
+     const options={duration:ROLL,easing:'cubic-bezier(.4,0,.16,1)',fill:'both'};
+     const center={transform:'translateY(0%)',opacity:1};
+     animations=[
+       current.animate([center,{transform:'translateY(-100%)',opacity:.35}],options),
+       incoming.animate([{transform:'translateY(100%)',opacity:.35},center],options)
+     ];
      await Promise.all(animations.map(a=>a.finished));
      if(stamp!==version)return;
      // Commit content and remove both animations in the same task to avoid a flash.

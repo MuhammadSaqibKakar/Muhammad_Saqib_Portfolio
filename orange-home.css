@@ -219,7 +219,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
 @media(min-width:1121px){
   .splash{padding-top:34px}
   .splash-shell{height:clamp(745px,64vw,900px);min-height:0;border-radius:48px}
-  .splash-orange .hero-word{left:5.5%;top:31%;font-size:clamp(8rem,11vw,10rem);letter-spacing:-.082em;line-height:.97}
+  .splash-orange .hero-word{left:5.5%;top:29%;font-size:clamp(8rem,11vw,10rem);letter-spacing:-.082em;line-height:.97}
   .splash-orange .orange-intro{left:6%;top:56%;max-width:34%;width:260px}
   .splash-orange .orange-intro p{font-size:clamp(.96rem,1.18vw,1.1rem);line-height:1.6}
   .splash-shell .hero-person{left:43.5%;bottom:-1%;width:63%;height:99%;max-height:none;object-position:bottom center}
@@ -238,9 +238,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
   .splash-orange .hero-word{font-size:clamp(6.5rem,10.5vw,8.3rem);top:31%;left:5%}
   .splash-orange .orange-intro{top:55%;left:6%;max-width:35%}
   .splash-shell .hero-person{left:42%;bottom:-1%;width:60%;height:96%;max-height:none}
-  .splash-shell .right-copy{right:12.5%;width:24%;top:30.5%}
+  .splash-shell .right-copy{right:11%;width:24%;top:27%}
   .splash-shell .right-copy h2{font-size:clamp(2rem,3.35vw,2.7rem)}
-  .splash-shell .right-credential{right:12.5%;bottom:8%;width:24%;padding:16px}
+  .splash-shell .right-credential{right:11%;bottom:8%;width:24%;padding:16px}
   .splash-name{bottom:7%;left:5%}
   .hero-social-rail{top:28%;right:2%;gap:10px;padding-left:9px}
   .hero-social-rail .rail-link{width:40px;height:40px;flex-basis:40px}
@@ -1188,13 +1188,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
 #work .selected-project-bukhari-pos { --project-base:#211b14; --project-panel:#3b3020; --project-accent:#e7c879; --project-accent-hover:#ffe6a3; --project-media:#e9dfc4; --project-glow:rgba(194,150,58,.23); }
 #work .selected-project-bukhari-menu { --project-base:#34211f; --project-panel:#513c34; --project-accent:#f3d8b0; --project-accent-hover:#fff0d5; --project-media:#f1e7d9; --project-glow:rgba(183,123,82,.21); }
 
-/* Approved front-facing portrait: fit the wider squared-shoulder crop
-   into the existing hero. All other design and content are unchanged. */
+/* Cap tall screens to the portrait's proportions. Keep the name and
+   location in the same column as the introduction, clear of both shoulders. */
+@media(min-width:981px){
+  .splash-shell{max-height:max(668px,64vw)}
+  .splash-orange .splash-name{left:5.5%;width:27%;text-wrap:balance}
+}
 @media(min-width:1121px){
-  .splash-shell .hero-person{left:42%;width:48%;height:94%;bottom:0}
+  .splash-shell .hero-person{left:41.5%;width:46%;height:94%;bottom:0}
 }
 @media(min-width:821px) and (max-width:1120px){
-  .splash-shell .hero-person{left:41%;width:48%;height:92%;bottom:0}
+  .splash-shell .hero-person{left:41%;width:45%;height:92%;bottom:0}
+  .splash-orange .splash-name{left:4%;width:29%}
 }
 @media(min-width:561px) and (max-width:820px){
   .splash-shell .hero-person{width:61%}
