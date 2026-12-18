@@ -28,7 +28,7 @@ for(const [name,html] of htmlOf){
     const target=localTarget(match[1]);
     if(!target)continue;
     const pathname=target.pathname || name;
-    const rel=pathname.endsWith('/')?pathname+'index.html':pathname;
+    const rel=(pathname.endsWith('/')?pathname+'index.html':pathname).replace(/^\//, '');
     if(!existsSync(resolve(dirname(name),rel)))errors.push(name+': missing '+pathname);
     if(target.fragment&&htmlOf.has(rel)){
       const linked=htmlOf.get(rel);

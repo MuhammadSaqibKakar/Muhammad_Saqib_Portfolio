@@ -12,7 +12,8 @@
  let index=0,timer=0,animations=[],version=0,visible=true,rolling=false;
  const permitted=()=>!reduced.matches&&!document.hidden&&visible&&!marquee?.classList.contains('is-paused');
  function fit(){
-   measure.textContent='BUILD';const width=measure.getBoundingClientRect().width;
+   measure.textContent='BUILD';
+   const width=Math.min(measure.getBoundingClientRect().width,title.clientWidth-2);
    if(width<=0)return;
    reel.style.setProperty('--reel-width',(width+2).toFixed(2)+'px');
    for(const el of [word,nextWord]){measure.textContent=el.textContent;const actual=measure.getBoundingClientRect().width;el.style.setProperty('--word-size',Math.min(1,width/Math.max(1,actual)).toFixed(4)+'em')}

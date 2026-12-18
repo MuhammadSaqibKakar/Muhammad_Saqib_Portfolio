@@ -59,7 +59,7 @@
 .creative-chapter-button>span:last-child{color:#ff934e;font-size:1.4rem;text-align:right}
 .creative-chapter p{font-size:.9rem;color:#c6b7aa;line-height:1.8;margin:14px 0 0 38px;max-width:290px}
 .creative-ready .creative-chapter{transition:opacity .6s ease,border-color .5s}
-.creative-ready .creative-chapter:not(.is-active){opacity:.62}
+.creative-ready .creative-chapter:not(.is-active,:focus-within,:hover){opacity:.85}
 .creative-ready .creative-chapter.is-active{border-top-color:#ff914a}
 .creative-ready .creative-chapter:hover,.creative-ready .creative-chapter:focus-within{opacity:1}
 @media(min-width:981px) and (min-height:650px){.creative-ready .creative-stage{position:sticky;top:clamp(30px,9vh,110px)}.creative-ready .creative-chapter{min-height:clamp(230px,43vh,440px);display:flex;flex-direction:column;justify-content:center}.creative-ready .creative-chapter:last-child{min-height:clamp(280px,50vh,460px)}}

@@ -22,11 +22,13 @@
         toggle.focus();
       }
     });
-    document.addEventListener("click", event => {
-      if (event.target instanceof Element && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
-    });
+    function closeOutside(event) {
+      if (nav.classList.contains("is-open") && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    }
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     window.addEventListener("resize", () => {
-      if (getComputedStyle(toggle).display === "none") closeMenu();
+      if (nav.classList.contains("is-open") && getComputedStyle(toggle).display === "none") closeMenu();
     });
   }
 

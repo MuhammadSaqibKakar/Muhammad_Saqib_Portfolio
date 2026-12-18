@@ -1,6 +1,34 @@
-const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav-links");
-function closeMenu(){if(!toggle||!nav)return;nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open navigation");}
-if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("click",e=>{if(e.target instanceof Element&&!nav.contains(e.target)&&!toggle.contains(e.target))closeMenu();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();toggle.focus();}});}
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav-links");
+if (toggle && nav) {
+  const closeMenu = () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+  };
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  function closeOutside(event) {
+    if (nav.classList.contains("open") && !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  }
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("focusin", closeOutside);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (nav.classList.contains("open") && getComputedStyle(toggle).display === "none") closeMenu();
+  });
+}
 const professionalEmail=["Engrsaqibkakar241","gmail.com"].join("@"),status=document.getElementById("contact-status");
 function say(text){if(status)status.textContent=text;}
 async function copyText(text){try{await navigator.clipboard.writeText(text);return true;}catch{const field=document.createElement("textarea");field.value=text;field.readOnly=true;field.className="clipboard-helper";document.body.appendChild(field);field.select();let ok=false;try{ok=document.execCommand("copy");}catch{}field.remove();return ok;}}
