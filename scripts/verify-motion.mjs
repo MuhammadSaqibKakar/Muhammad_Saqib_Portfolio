@@ -40,6 +40,32 @@ try{
    else{await page.waitForTimeout(3700);assert.equal(await headline.textContent(),'BUILD');}
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true,'headline overflow');
    if(motion){await page.waitForFunction(()=>document.documentElement.dataset.heroTyping==='complete');assert.equal(await page.locator('.hero-type-character').count(),0);}
+   // The process illustration must follow native scrolling in both directions,
+   // including the intermediate crossfade, rather than replaying a timed animation.
+   if(motion){
+     const stage=page.locator('.creative-stage');
+     await page.waitForFunction(()=>document.querySelector('.creative-stage').classList.contains('is-scroll-linked'));
+     for(const position of [0,.5,1,1.5,2,1.5,1,.5,0]){
+       await page.evaluate(position=>{
+         const stage=document.querySelector('.creative-stage'),top=parseFloat(getComputedStyle(stage).top)||0,height=stage.offsetHeight,bottom=top+height;
+         const anchor=innerWidth<=980?Math.min(innerHeight-24,bottom+Math.max(0,innerHeight-bottom)*.44):Math.max(innerHeight*.34,Math.min(innerHeight*.62,top+height/2));
+         const centers=[...document.querySelectorAll('.creative-chapter')].map(e=>{const r=e.getBoundingClientRect();return scrollY+(r.top+r.bottom)/2});
+         const lo=Math.floor(position),hi=Math.min(centers.length-1,lo+1);
+         window.scrollTo({top:centers[lo]+(centers[hi]-centers[lo])*(position-lo)-anchor,behavior:'instant'});
+       },position);
+       await page.waitForFunction(position=>Math.abs(Number(document.querySelector('.creative-stage').style.getPropertyValue('--process-progress'))-(position+1)/3)<.015,position);
+       const state=await stage.evaluate(el=>({step:Number(el.dataset.step),opacity:[...el.querySelectorAll('.creative-scene')].map(scene=>Number(getComputedStyle(scene).opacity)),rect:el.getBoundingClientRect().toJSON(),viewportHeight:innerHeight,pressed:[...document.querySelectorAll('.creative-chapter-button')].map(button=>button.getAttribute('aria-pressed'))}));
+       assert.ok(Math.abs(state.opacity.reduce((sum,opacity)=>sum+opacity,0)-1)<.01,'scene fades overlap correctly');
+       if(Number.isInteger(position)){
+         assert.equal(state.step,position);
+         assert.ok(state.opacity[position]>.98);
+         assert.equal(state.pressed[position],'true');
+       }else{
+         assert.ok(state.opacity[Math.floor(position)]>.35&&state.opacity[Math.ceil(position)]>.35,'both scenes visible during crossfade');
+       }
+       assert.ok(state.rect.top>=-2&&state.rect.bottom<=state.viewportHeight+2,'process illustration remains visible at '+spec.width+' / '+position);
+     }
+   }else assert.equal(await page.locator('.creative-stage').evaluate(e=>e.classList.contains('is-scroll-linked')),false);
    const chapter=page.locator('.creative-chapter-button').nth(2);
    await chapter.scrollIntoViewIfNeeded();await chapter.click();
    await page.waitForFunction(()=>document.querySelector('.creative-stage').dataset.step==='2');
