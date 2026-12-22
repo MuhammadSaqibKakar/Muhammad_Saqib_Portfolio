@@ -98,3 +98,17 @@
   .creative-ready .creative-stage.is-scroll-linked .creative-stage-viewport{min-height:clamp(250px,35vh,300px)}
 }
 .creative-ready .creative-stage.is-scroll-linked + .creative-chapters .creative-chapter{transition:opacity .2s ease,border-color .2s ease}
+
+/* Stable small-viewport geometry prevents browser toolbar movement from
+   changing scene heights while the user scrolls on a phone or tablet. */
+@supports (height: 1svh){
+ @media(max-width:980px) and (min-height:620px){
+  .creative-ready .creative-stage.is-scroll-linked .creative-stage-viewport{min-height:clamp(250px,38svh,410px)}
+  .creative-ready .creative-chapter{min-height:clamp(158px,24svh,230px)}
+  .creative-ready .creative-chapter-button{scroll-margin-top:min(65svh,550px)}
+  .creative-ready .creative-chapter:last-child{min-height:clamp(175px,27svh,260px)}
+ }
+ @media(max-width:560px) and (min-height:620px){
+  .creative-ready .creative-stage.is-scroll-linked .creative-stage-viewport{min-height:clamp(250px,35svh,300px)}
+ }
+}

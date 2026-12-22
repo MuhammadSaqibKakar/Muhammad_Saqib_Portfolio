@@ -25,15 +25,17 @@ try{
    assert.equal(await page.locator('html').evaluate(e=>e.classList.contains('motion-ready')),motion);
    assert.equal(await page.locator('.motion-footer-signature').textContent(),'SAQIBKAKAR.COM');
    assert.equal(await page.locator('.footer-brand').textContent(),'Saqib Kakar.com');
-   assert.equal(await page.locator('.right-copy h2').textContent(),'FreelanceProjects.');
+   assert.equal(await page.locator('.right-copy h2').textContent(),'Freelance Projects.');
    if(motion){
      assert.ok(['running','complete'].includes(await page.locator('html').getAttribute('data-hero-typing')));
      assert.equal(await page.locator('.hero-type-character,.hero-type-token').count(),0);
-     assert.equal(await page.locator('.orange-intro p').textContent(),'Software engineering.Practical ideas.Real-world impact.');
+     assert.equal(await page.locator('.orange-intro p').textContent(),'Software engineering. Practical ideas. Real-world impact.');
      assert.equal(await page.evaluate(()=>{const h=CSS.highlights.get('hero-untyped');return document.documentElement.dataset.heroTyping==='complete'||!!h&&h.size>0}),true);
      await page.waitForFunction(()=>document.documentElement.dataset.heroTyping==='complete',{},{timeout:1800});
      assert.equal(await page.evaluate(()=>CSS.highlights.has('hero-untyped')),false);
    }else assert.equal(await page.locator('.hero-type-character').count(),0);
+   assert.equal(await page.getByRole('heading',{level:1,name:'Saqib Kakar — Software Engineer and Web Developer in Quetta'}).count(),1);
+   for(const name of ['Think.','Build.','Deliver.'])assert.equal(await page.getByRole('button',{name,exact:true}).count(),1);
    const headline=page.locator('.hero-rotating-word');
    assert.equal(await headline.textContent(),'BUILD');
    if(motion){await page.waitForFunction(()=>document.querySelector('.hero-word-window').dataset.state==='rolling',{},{timeout:9000});assert.equal(await headline.textContent(),'BUILD');assert.equal(await page.locator('.hero-next-word').textContent(),'CODE');await page.waitForFunction(()=>document.querySelector('.hero-rotating-word').textContent==='CODE'&&document.querySelector('.hero-word-window').dataset.state==='idle',{},{timeout:9000});assert.equal(await headline.count(),1);}

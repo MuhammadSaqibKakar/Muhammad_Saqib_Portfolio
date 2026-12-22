@@ -1236,3 +1236,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8c32;outline-offset:4p
 @media(max-width:560px){
   .splash-shell .hero-person{width:64%}
 }
+
+/* Keep the descriptive H1 available to assistive technology without altering the kinetic headline. */
+.seo-heading{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+.splash-orange .orange-intro p,.splash-orange .splash-name{color:#fff;text-shadow:0 1px 3px #592008,0 0 8px #592008a6}
+.splash-orange .splash-name small{color:#fff8ef}
+.splash-orange a:focus-visible{outline-color:#fff;outline-offset:4px}
+@media(min-width:981px){
+ .splash-orange::after{background:linear-gradient(90deg,rgba(97,20,0,.62),rgba(115,24,0,.52) 29%,transparent 57%)}
+}

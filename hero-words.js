@@ -7,7 +7,7 @@
  if(!title||!reel||!current||!incoming||!word||!nextWord)return;
  const words=['BUILD','CODE','DESIGN','SOLVE','CREATE','DEPLOY','LEARN','THINK'];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), marquee=document.querySelector('.motion-marquee'), pause=document.querySelector('.motion-marquee-toggle');
- const measure=document.createElement('span');measure.className='hero-word-measure';measure.setAttribute('aria-hidden','true');title.append(measure);
+ const measure=document.createElement('span');measure.className='hero-word-measure';measure.setAttribute('aria-hidden','true');measure.setAttribute('data-nosnippet','');title.append(measure);
  const HOLD=1450, ROLL=480;
  let index=0,timer=0,animations=[],version=0,visible=true,rolling=false;
  const permitted=()=>!reduced.matches&&!document.hidden&&visible&&!marquee?.classList.contains('is-paused');

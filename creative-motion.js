@@ -73,8 +73,20 @@
    raf=0;const dt=clamp((now-(last||now-16.7))/1000,.001,.04);last=now;const k=1-Math.exp(-dt*11);
    if(scrollDirty)updateScroll();if(!enabled)return;
    let moving=false;
-   if(light){lx+=(tx-lx)*k;ly+=(ty-ly)*k;if(Math.abs(tx-lx)+Math.abs(ty-ly)>.15)moving=true;light.style.setProperty('--light-x',lx.toFixed(2)+'px');light.style.setProperty('--light-y',ly.toFixed(2)+'px')}
-   for(const n of motionNodes){n.x+=(n.tx-n.x)*k;n.y+=(n.ty-n.y)*k;if(Math.abs(n.tx-n.x)+Math.abs(n.ty-n.y)>.05)moving=true;n.el.style.setProperty('--mag-x',n.x.toFixed(2)+'px');n.el.style.setProperty('--mag-y',n.y.toFixed(2)+'px')}
+   // Do not rewrite pointer-only styles during ordinary touch or scroll frames.
+   if(pointer.matches){
+     if(light&&(lx!==tx||ly!==ty)){
+       lx+=(tx-lx)*k;ly+=(ty-ly)*k;
+       if(Math.abs(tx-lx)+Math.abs(ty-ly)>.15)moving=true;else{lx=tx;ly=ty}
+       light.style.setProperty('--light-x',lx.toFixed(2)+'px');light.style.setProperty('--light-y',ly.toFixed(2)+'px');
+     }
+     for(const n of motionNodes){
+       if(n.x===n.tx&&n.y===n.ty)continue;
+       n.x+=(n.tx-n.x)*k;n.y+=(n.ty-n.y)*k;
+       if(Math.abs(n.tx-n.x)+Math.abs(n.ty-n.y)>.05)moving=true;else{n.x=n.tx;n.y=n.ty}
+       n.el.style.setProperty('--mag-x',n.x.toFixed(2)+'px');n.el.style.setProperty('--mag-y',n.y.toFixed(2)+'px');
+     }
+   }
    if(moving)request();
  }
  function reset(){

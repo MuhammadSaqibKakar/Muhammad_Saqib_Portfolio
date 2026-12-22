@@ -40,6 +40,33 @@ for(const name of ['index.html','projects.html','contact.html','certificates.htm
   const html=htmlOf.get(name)||'';
   if(!html.includes('privacy.html'))errors.push(name+': privacy link missing');
 }
+// Root URLs are the single canonical source. Historical repository paths must
+// remain crawlable redirects, not independently indexed portfolio pages.
+const origin='https://saqibkakar.com/';
+const canonicalPages=['index.html','projects.html','services.html','experience.html','skills.html','certificates.html','contact.html','privacy.html'];
+const sitemap=readFileSync('sitemap.xml','utf8');
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+for(const name of canonicalPages){
+ const html=htmlOf.get(name)||'', canonical=origin+(name==='index.html'?'':name);
+ const desc=html.match(/<meta name="description" content="([^"]+)">/)?.[1];
+ if(!desc||desc.length<140||desc.length>155)errors.push(name+': description should be 140–155 characters');
+ if(!html.includes('<link rel="canonical" href="'+canonical+'">'))errors.push(name+': incorrect canonical');
+ if(!html.includes('<meta property="og:url" content="'+canonical+'">'))errors.push(name+': incorrect social URL');
+ if(!html.includes('<meta property="og:site_name" content="Saqib Kakar">'))errors.push(name+': inconsistent social brand');
+ if(!html.includes('<meta property="og:description" content="'+desc+'">')||!html.includes('<meta name="twitter:description" content="'+desc+'">'))errors.push(name+': inconsistent social description');
+ if(!html.includes('<meta name="twitter:title"'))errors.push(name+': missing social title');
+ if(!urls.includes(canonical))errors.push(name+': missing from sitemap');
+ if(html.includes('href="index.html"'))errors.push(name+': noncanonical home link');
+ const legacyPath='Muhammad_Saqib_Portfolio/'+name;
+ if(!existsSync(legacyPath))errors.push(name+': historical redirect missing');
+ else {
+  const legacy=readFileSync(legacyPath,'utf8');
+  if(!legacy.includes('<meta name="robots" content="noindex,follow">')||!legacy.includes('<link rel="canonical" href="'+canonical+'">')||!legacy.includes('window.location.replace("'+canonical+'"'))errors.push(name+': incorrect legacy redirect');
+ }
+}
+if(urls.length!==canonicalPages.length||new Set(urls).size!==urls.length)errors.push('Sitemap contains duplicate or unexpected URLs');
+if(!readFileSync('robots.txt','utf8').includes('Sitemap: '+origin+'sitemap.xml'))errors.push('Missing robots sitemap reference');
+if(!htmlOf.get('index.html')?.includes('class="seo-heading">Saqib Kakar — Software Engineer and Web Developer in Quetta'))errors.push('Missing descriptive home heading');
 if(errors.length){
   console.error('Portfolio validation failed:\n'+errors.map(x=>' - '+x).join('\n'));
   process.exit(1);
