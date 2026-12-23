@@ -1,4 +1,4 @@
-import {products,themes,escapeHTML,byId,money,priceLabel,$,artwork} from "./shared.js";
+import {products,themes,escapeHTML,byId,money,priceLabel,$,artwork} from "./shared.js?v=5";
 export function initBuilder(){
 let builderCategory="All";
 const builderCategories=["All",...Object.keys(themes)].filter(c=>c==="All"||products.some(p=>p.category===c));

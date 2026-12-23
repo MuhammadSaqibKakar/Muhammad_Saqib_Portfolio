@@ -1,4 +1,4 @@
-import {products,themes,escapeHTML,byId,priceLabel,$,artwork} from "./shared.js";
+import {products,themes,escapeHTML,byId,priceLabel,$,artwork} from "./shared.js?v=5";
 export function initMenu(){
 $("storyArt").innerHTML=artwork(products.find(p=>p.image)||products[0]);
 $("catalogueCount").textContent="The signature collection / "+products.length+" selections";let active="All";const categories=["All",...Object.keys(themes)].filter(c=>c==="All"||products.some(p=>p.category===c));categories.forEach(c=>{let b=document.createElement("button");b.type="button";b.className="filter";b.textContent=c;b.dataset.category=c;b.setAttribute("aria-pressed",c===active?"true":"false");b.addEventListener("click",()=>{active=c;renderMenu()});$("filters").append(b)});

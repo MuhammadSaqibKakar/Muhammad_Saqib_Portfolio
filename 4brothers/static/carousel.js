@@ -1,4 +1,4 @@
-import {products, themes, $, priceLabel} from "./shared.js";
+import {products, themes, $, priceLabel} from "./shared.js?v=5";
 
 // Outer shade, saturated midtone and studio light behind each dish.
 const lighting = {
@@ -62,13 +62,23 @@ export function initCarousel(){
   return;
  }
 
- // Keep one invisible, preloaded position beyond each edge. Advancing one
- // slot across the seam moves exactly the same elements as any other step.
+ // Prioritise only the current slide. Nearby slides are prepared after it
+ // decodes; a slow connection must never advance to an empty slot.
  const wrap = n => ((n % count) + count) % count;
- const radius = count === 1 ? 0 : count < 5 ? 2 : 3;
+ const mobile = matchMedia("(max-width: 820px)").matches;
+ const radius = count === 1 ? 0 : mobile || count < 5 ? 2 : 3;
  const slots = new Map();
  orbit.classList.toggle("compact",count < 5);
  let position = 0, timer, playing = !motion.matches && count > 1, onScreen = true;
+ let started = false, pending = false;
+ let initial = orbit.querySelector("[data-initial]");
+ function bindButton(button,key){
+  button.addEventListener("click",()=>{
+   if(key!==position)return navigate(key-position);
+   if(count>1){playing=!playing;wheelSteps=0;schedule()}
+  });
+ }
+ if(initial){slots.set(0,initial);bindButton(initial,0)}
  function place(key){
   const distance = key - position, depth = Math.abs(distance);
   const product = items[wrap(key)];
@@ -77,22 +87,7 @@ export function initCarousel(){
    button = document.createElement("button");
    button.type = "button";
    button.className = "orbit-item has-cutout";
-   const image = new Image(440,440);
-   image.className = "food-art hero-cutout";
-   image.alt = "";
-   image.draggable = false;
-   image.decoding = "async";
-   image.fetchPriority = depth === 0 ? "high" : depth > 1 ? "low" : "auto";
-   image.src = product.heroImage;
-   button.append(image);
-   button.addEventListener("click", () => {
-    if(key!==position) return navigate(key-position);
-    if(count>1){
-     playing=!playing;
-     wheelSteps=0;
-     schedule();
-    }
-   });
+   bindButton(button,key);
    slots.set(key,button);
    orbit.append(button);
   }
@@ -104,8 +99,50 @@ export function initCarousel(){
   button.setAttribute("aria-hidden",String(depth > 1));
   button.setAttribute("aria-current",String(!depth));
   button.classList.toggle("active",!depth);
-  if(depth || count===1) button.setAttribute("aria-label","Feature " + product.name);
+  if(depth || count===1)button.setAttribute("aria-label","Feature " + product.name);
   else labelPlayback(button);
+  return button;
+ }
+ function loadImage(src,priority){
+  return new Promise((resolve,reject)=>{
+   const image = new Image(440,440);
+   image.className = "food-art hero-cutout";
+   image.alt = "";
+   image.draggable = false;
+   image.decoding = "async";
+   image.fetchPriority = priority;
+   let settled=false;
+   const finish=ok=>{if(settled)return;settled=true;clearTimeout(timeout);image.onload=image.onerror=null;ok?resolve(image):reject(new Error("Image unavailable"))};
+   // Some mobile browsers leave a failed connection hanging indefinitely.
+   const timeout=setTimeout(()=>finish(false),18000);
+   image.onload=()=>{if(image.decode)image.decode().then(()=>finish(true),()=>finish(image.naturalWidth>0));else finish(true)};
+   image.onerror=()=>finish(false);
+   image.src=src;
+  });
+ }
+ function ensureSlot(key,priority="low"){
+  const button=slots.get(key)||place(key);
+  if(button.dataset.ready==="true")return Promise.resolve(true);
+  if(button.loadPromise)return button.loadPromise;
+  const p=items[wrap(key)], small=p.heroImage.replace(/\.webp$/,"-mobile.webp");
+  button.loadPromise=loadImage(mobile?small:p.heroImage,priority)
+   .catch(err=>mobile?loadImage(p.heroImage,priority):Promise.reject(err))
+   .then(image=>{button.replaceChildren(image);button.dataset.ready="true";return true},()=>false)
+   .finally(()=>{button.loadPromise=null});
+  return button.loadPromise;
+ }
+ function prepareNeighbours(){
+  if(count<2)return;
+  const at=position;
+  // The next slide is requested first. Previous/outer slots cannot compete
+  // with the initial image or the next automatic transition.
+  ensureSlot(at+1,"auto").then(()=>{
+   if(position!==at)return;
+   ensureSlot(at-1,"low").then(()=>{
+    if(position!==at||mobile||radius<2)return;
+    ensureSlot(at+2,"low");ensureSlot(at-2,"low");
+   });
+  });
  }
  function labelPlayback(button){
   button.setAttribute("aria-label",(playing?"Pause":"Play")+" carousel, "+items[wrap(position)].name);
@@ -133,22 +170,44 @@ export function initCarousel(){
  function schedule(){
   clearTimeout(timer);
   progress?.cancel();
-  if(count>1) labelPlayback(slots.get(position));
-  hero.classList.toggle("at-rest",!playing || document.hidden || !onScreen);
-  if(!playing || document.hidden || !onScreen) return;
-  if(!motion.matches) progress = $("progress").animate(
-   [{transform:"scaleX(0)"},{transform:"scaleX(1)"}], {duration:interval});
-  timer = setTimeout(()=>{show(1);schedule()},interval);
+  if(count>1&&slots.get(position))labelPlayback(slots.get(position));
+  hero.classList.toggle("at-rest",!playing || document.hidden || !onScreen || pending);
+  if(!started||pending||!playing||document.hidden||!onScreen)return;
+  if(!motion.matches)progress=$("progress").animate(
+   [{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:interval});
+  timer=setTimeout(()=>transition(1),interval);
  }
- let wheelSteps = 0;
- function navigate(step, wheel=false){
-  if(!wheel) wheelSteps = 0;
-  playing = false;
+ async function transition(step){
+  if(!step||pending||count<2)return;
+  pending=true;
+  stage.setAttribute("aria-busy","true");
   schedule();
-  if(step) show(step);
+  let indicator;
+  if(slots.get(position+step)?.dataset.ready!=="true"){
+   indicator=setTimeout(()=>stage.classList.add("waiting-for-image"),300);
+  }
+  const ready=await ensureSlot(position+step,"high");
+  clearTimeout(indicator);
+  stage.classList.remove("waiting-for-image");
+  stage.removeAttribute("aria-busy");
+  // Keep the previous food, price and caption on a slow or failed download.
+  if(ready)show(step);
+  pending=false;
+  if(ready)prepareNeighbours();
+  schedule();
+ }
+ let wheelSteps=0;
+ function navigate(step,wheel=false){
+  if(!wheel)wheelSteps=0;
+  playing=false;
+  schedule();
+  if(step)transition(step);
  }
  show(0);
- if(count===1) return;
+ // The inline preview is visible before JavaScript, while the larger picture
+ // loads. Automatic movement starts only after that request has settled.
+ ensureSlot(0,"high").then(()=>{started=true;prepareNeighbours();schedule()});
+ if(count===1)return;
  $("prev").addEventListener("click",()=>navigate(-1));
  $("next").addEventListener("click",()=>navigate(1));
  motion.addEventListener("change",()=>{if(motion.matches)navigate(0)});

@@ -4,7 +4,7 @@ const escapeHTML=s=>String(s).replace(/[&<>"\x27]/g,c=>({"&":"&amp;","<":"&lt;",
 // All product illustrations are original procedural SVGs; replace with transparent shop photographs for launch.
 function artwork(p, eager=false){
  if(!p)return '<div class="food-placeholder">Photography coming soon</div>';
- if(p.image)return '<img class="food-art photo" src="'+escapeHTML(p.image)+'" alt="" decoding="async" loading="'+(eager?'eager':'lazy')+'" width="720" height="540">';
+ if(p.image)return '<img class="food-art photo" src="'+escapeHTML(p.image)+'" alt="" decoding="async" fetchpriority="low" loading="'+(eager?'eager':'lazy')+'" width="720" height="540">';
  return '<div class="food-placeholder" aria-hidden="true"><span class="placeholder-mark">4B</span><span>'+escapeHTML(p.category)+'</span><small>Photography coming soon</small></div>';
 }
 
