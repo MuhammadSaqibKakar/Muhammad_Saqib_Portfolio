@@ -2,19 +2,22 @@ import {products, themes, $, priceLabel} from "./shared.js";
 
 // Outer shade, saturated midtone and studio light behind each dish.
 const lighting = {
- pizza:["#4c0928","#b51b4c","#ff967b"],
- tikka:["#47150a","#be450c","#ffbf54"],
- malai:["#003934","#008574","#9ce5ba"],
- crown:["#390e40","#96276e","#f998b4"],
- burger:["#562605","#ba620e","#ffda77"],
- zinger:["#562605","#ba620e","#ffda77"],
- shawarma:["#101c50","#2859ad","#96d3ff"],
- sandwich:["#102f1d","#418235","#cee77c"],
- pasta:["#32124d","#863b99","#efabe0"],
- fettuccine:["#32124d","#863b99","#efabe0"],
- wings:["#450e13","#a43123","#ed9151"],
- fries:["#552005","#ce5b0a","#ffda60"],
- loaded:["#552005","#ce5b0a","#ffda60"]
+ pizza:["#16130e","#88411b","#ffb237"],
+ tikka:["#24140c","#a53913","#ffb13e"],
+ malai:["#20190d","#6d5223","#f6d181"],
+ crown:["#22120d","#ad3c17","#ffc146"],
+ burger:["#171410","#7a441d","#ffb83e"],
+ beef:["#21110e","#a93419","#f08a36"],
+ zinger:["#20170e","#9a5620","#ffd15b"],
+ shawarma:["#20170d","#604720","#dca951"],
+ sandwich:["#22190d","#86501d","#ffc45f"],
+ pasta:["#1c160e","#725027","#ffdc88"],
+ fettuccine:["#1c160e","#735225","#ffda89"],
+ wings:["#210f0c","#a62c18","#ff7139"],
+ fries:["#25190c","#a05a14","#ffdd56"],
+ loaded:["#21160e","#995018","#ffc64c"],
+ garlic:["#211a0f","#7e5b2e","#ffe293"],
+ combo:["#20100d","#a22d17","#ffb63b"]
 };
 
 function lightStage(product, direction){
